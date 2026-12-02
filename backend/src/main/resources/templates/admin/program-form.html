@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Programa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3" th:text="${form.id == null} ? 'Registrar programa' : 'Editar programa'"></h1>
+<form th:action="@{/admin/programas}" th:object="${form}" method="post" class="card card-body"><input type="hidden" th:field="*{id}"><div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="name">Nombre del programa</label><input class="form-control" type="text" th:field="*{name}" ><div th:if="${#fields.hasErrors('name')}" class="text-danger small" th:errors="*{name}"></div></div><div class="col-md-6"><label class="form-label" for="universityId">Institución</label><select class="form-select" th:field="*{universityId}"><option value="">Selecciona</option><option th:each="i : ${universities}" th:value="${i.id}" th:text="${i.name}"></option></select><div th:if="${#fields.hasErrors('universityId')}" class="text-danger small" th:errors="*{universityId}"></div></div><div class="col-md-6"><label class="form-label" for="areaId">Área de conocimiento</label><select class="form-select" th:field="*{areaId}"><option value="">Selecciona</option><option th:each="i : ${areas}" th:value="${i.id}" th:text="${i.name}"></option></select><div th:if="${#fields.hasErrors('areaId')}" class="text-danger small" th:errors="*{areaId}"></div></div><div class="col-md-6"><label class="form-label" for="modality">Modalidad</label><select class="form-select" th:field="*{modality}"><option value="">Selecciona</option><option th:each="i : ${modalities}" th:value="${i}" th:text="${i.label}"></option></select><div th:if="${#fields.hasErrors('modality')}" class="text-danger small" th:errors="*{modality}"></div></div><div class="col-md-6"><label class="form-label" for="semesters">Duración (semestres)</label><input class="form-control" type="number" th:field="*{semesters}" ><div th:if="${#fields.hasErrors('semesters')}" class="text-danger small" th:errors="*{semesters}"></div></div><div class="col-md-6"><label class="form-label" for="semesterCost">Costo por semestre (COP)</label><input class="form-control" type="number" th:field="*{semesterCost}" step="0.01"><div th:if="${#fields.hasErrors('semesterCost')}" class="text-danger small" th:errors="*{semesterCost}"></div></div><div class="col-md-6"><label class="form-label" for="source">Fuente verificable</label><input class="form-control" type="text" th:field="*{source}" ><div th:if="${#fields.hasErrors('source')}" class="text-danger small" th:errors="*{source}"></div></div>
+<div class="col-12"><button class="btn btn-primary">Guardar</button> <a class="btn btn-link" th:href="@{/admin/programas}">Cancelar</a></div></div></form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

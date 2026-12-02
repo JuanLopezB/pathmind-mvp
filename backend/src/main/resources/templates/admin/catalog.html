@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Áreas e instituciones')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Áreas de conocimiento</h1>
+<div class="card card-body mb-3"><form th:each="a : ${areas}" th:action="@{/admin/areas}" method="post" class="row g-2 mb-2"><input type="hidden" name="id" th:value="${a.id}"><div class="col-md-4"><input class="form-control" name="name" th:value="${a.name}" aria-label="Nombre del área" required></div><div class="col-md-6"><input class="form-control" name="description" th:value="${a.description}" aria-label="Descripción"></div><div class="col-md-2"><button class="btn btn-outline-primary w-100">Actualizar</button></div></form>
+<hr><form th:action="@{/admin/areas}" method="post" class="row g-2"><div class="col-md-4"><input class="form-control" name="name" placeholder="Nueva área" aria-label="Nueva área" required></div><div class="col-md-6"><input class="form-control" name="description" placeholder="Descripción" aria-label="Descripción"></div><div class="col-md-2"><button class="btn btn-primary w-100">Crear</button></div></form></div>
+<h2 class="h4">Instituciones</h2><div class="card card-body"><ul><li th:each="u : ${universities}" th:text="${u.name} + ' · ' + ${u.city} + ' · ' + ${u.type.label}"></li></ul>
+<form th:action="@{/admin/universidades}" method="post" class="row g-2"><div class="col-md-5"><input class="form-control" name="name" placeholder="Nombre" aria-label="Nombre" required></div><div class="col-md-3"><input class="form-control" name="city" placeholder="Ciudad" aria-label="Ciudad" required></div><div class="col-md-2"><select class="form-select" name="type" aria-label="Tipo"><option th:each="t : ${types}" th:value="${t}" th:text="${t.label}"></option></select></div><div class="col-md-2"><button class="btn btn-primary w-100">Registrar</button></div></form></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
