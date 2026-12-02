@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Programas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Consultar programas</h1>
+<form th:action="@{/programas}" method="get" class="row g-2 mb-3">
+<div class="col-md-4"><input class="form-control" name="q" th:value="${q}" placeholder="Nombre del programa" aria-label="Nombre"></div>
+<div class="col-md-3"><select class="form-select" name="areaId" aria-label="Área"><option value="">Todas las áreas</option><option th:each="a : ${areas}" th:value="${a.id}" th:text="${a.name}" th:selected="${a.id == areaId}"></option></select></div>
+<div class="col-md-3"><select class="form-select" name="modality" aria-label="Modalidad"><option value="">Todas las modalidades</option><option th:each="m : ${modalities}" th:value="${m}" th:text="${m.label}" th:selected="${m == modality}"></option></select></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Buscar</button></div></form>
+<form th:action="@{/programas/comparar}" method="get"><div class="table-responsive card"><table class="table mb-0 align-middle"><thead><tr><th>Comparar</th><th>Programa</th><th>Institución</th><th>Área</th><th>Modalidad</th></tr></thead><tbody>
+<tr th:each="p : ${programs}"><td><input class="form-check-input" type="checkbox" name="ids" th:value="${p.id}" th:aria-label="'Comparar ' + ${p.name}"></td><td><a th:href="@{/programas/{id}(id=${p.id})}" th:text="${p.name}"></a></td><td th:text="${p.university.name}"></td><td th:text="${p.area.name}"></td><td th:text="${p.modality.label}"></td></tr>
+<tr th:if="${programs.isEmpty()}"><td colspan="5">No hay programas con esos filtros.</td></tr></tbody></table></div>
+<button class="btn btn-outline-primary mt-2">Comparar seleccionados (2)</button></form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

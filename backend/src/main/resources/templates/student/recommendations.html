@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Recomendaciones')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><h1 class="h3">Programas recomendados</h1>
+<div><a class="btn btn-outline-danger" th:href="@{/estudiante/recomendaciones.pdf}">Exportar PDF</a> <a class="btn btn-outline-success" th:href="@{/estudiante/recomendaciones.xlsx}">Exportar Excel</a></div></div>
+<form th:action="@{/programas/comparar}" method="get">
+<div class="card card-body mb-2" th:each="r : ${items}">
+<div class="d-flex justify-content-between"><div><input class="form-check-input me-2" type="checkbox" name="ids" th:value="${r.program.id}" th:aria-label="'Comparar ' + ${r.program.name}"><a class="fw-bold" th:href="@{/programas/{id}(id=${r.program.id})}" th:text="${r.program.name}"></a>
+<div class="text-muted" th:text="${r.program.university.name} + ' · ' + ${r.program.modality.label}"></div></div>
+<span class="badge text-bg-primary fs-5 align-self-start" th:text="${r.affinity} + ' %'"></span></div>
+<p class="mb-1 mt-2" th:text="${r.explanation}"></p>
+<div><span class="badge text-bg-success me-1" th:each="m : ${r.matches}" th:text="'Coincide: ' + ${m}"></span></div></div>
+<button class="btn btn-primary mt-2">Comparar seleccionados (2)</button></form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
