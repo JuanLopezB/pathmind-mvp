@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Mi perfil')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Mi perfil vocacional</h1>
+<div class="row g-3">
+<div class="col-lg-7"><div class="card card-body"><h2 class="h5">Resultados RIASEC</h2>
+<p th:if="${result == null}">Aún no has finalizado el cuestionario.</p>
+<div th:if="${result != null}" th:each="e : ${scores}" class="mb-2"><div class="d-flex justify-content-between"><span th:text="${e.key.label}"></span><strong th:text="${e.value} + ' / 100'"></strong></div>
+<div class="progress"><div class="progress-bar" th:style="'width:' + ${e.value} + '%'"></div></div></div>
+</div></div>
+<div class="col-lg-5"><form th:action="@{/estudiante/preferencias}" method="post" class="card card-body"><h2 class="h5">Preferencias</h2>
+<label class="form-label" for="modality">Modalidad</label><select class="form-select mb-2" id="modality" name="modality"><option value="">Sin preferencia</option><option th:each="m : ${modalities}" th:value="${m}" th:text="${m.label}" th:selected="${preference != null and preference.modality == m}"></option></select>
+<label class="form-label" for="city">Ciudad</label><input class="form-control mb-2" id="city" name="city" maxlength="80" th:value="${preference?.city}">
+<label class="form-label" for="funding">Financiamiento (tipo de institución)</label><select class="form-select mb-3" id="funding" name="funding"><option value="">Sin preferencia</option><option th:each="t : ${types}" th:value="${t}" th:text="${t.label}" th:selected="${preference != null and preference.funding == t}"></option></select>
+<button class="btn btn-primary">Guardar preferencias</button></form></div></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Detalle del programa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3" th:text="${p.name}"></h1><div class="card"><table class="table mb-0"><tbody>
+<tr><th scope="row">Institución</th><td th:text="${p.university.name}"></td></tr><tr><th scope="row">Ciudad</th><td th:text="${p.university.city}"></td></tr><tr><th scope="row">Tipo</th><td th:text="${p.university.type.label}"></td></tr><tr><th scope="row">Área</th><td th:text="${p.area.name}"></td></tr><tr><th scope="row">Modalidad</th><td th:text="${p.modality.label}"></td></tr><tr><th scope="row">Duración</th><td th:text="${p.semesters} + ' semestres'"></td></tr><tr><th scope="row">Costo aproximado por semestre</th><td th:text="'$ ' + ${#numbers.formatDecimal(p.semesterCost, 1, 'POINT', 0, 'COMMA')}"></td></tr><tr><th scope="row">Fuente</th><td th:text="${p.source}"></td></tr></tbody></table></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

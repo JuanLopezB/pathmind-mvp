@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Mi panel')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Mi panel</h1>
+<div class="row g-3">
+<div class="col-md-6"><div class="card card-body h-100"><h2 class="h5">Cuestionario RIASEC</h2>
+<p th:text="'Has respondido ' + ${answered} + ' de ' + ${total} + ' preguntas.'"></p>
+<div class="progress mb-3" role="progressbar" aria-label="Avance"><div class="progress-bar" th:style="'width:' + ${answered * 100 / total} + '%'"></div></div>
+<a class="btn btn-primary" th:href="@{/estudiante/cuestionario}">Continuar cuestionario</a></div></div>
+<div class="col-md-6"><div class="card card-body h-100"><h2 class="h5">Recomendaciones</h2>
+<p th:if="${hasResult}">Tu perfil está listo.</p><p th:unless="${hasResult}">Completa el cuestionario para ver tus recomendaciones.</p>
+<a class="btn btn-primary" th:if="${hasResult}" th:href="@{/estudiante/recomendaciones}">Ver recomendaciones</a></div></div></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

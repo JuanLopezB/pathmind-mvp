@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Usuarios y roles')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Usuarios y roles</h1>
+<form th:action="@{/admin/usuarios}" method="get" class="d-flex gap-2 mb-3"><input class="form-control" name="q" th:value="${q}" placeholder="Nombre o correo" aria-label="Buscar usuario"><button class="btn btn-primary">Buscar</button></form>
+<div class="table-responsive card"><table class="table mb-0 align-middle"><thead><tr><th>Nombre</th><th>Correo</th><th>Estado</th><th>Rol</th></tr></thead><tbody><tr th:each="u : ${users}"><td th:text="${u.fullName}"></td><td th:text="${u.email}"></td><td th:text="${u.status.name() == 'ACTIVE'} ? 'Activa' : (${u.status.name() == 'PENDING_CONSENT'} ? 'Pendiente de consentimiento' : 'Bloqueada')"></td>
+<td><form th:action="@{/admin/usuarios/{id}/rol(id=${u.id})}" method="post" class="d-flex gap-2"><select class="form-select form-select-sm" name="role" th:aria-label="'Rol de ' + ${u.fullName}"><option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}" th:selected="${r == u.role}"></option></select><button class="btn btn-sm btn-outline-primary">Cambiar</button></form></td></tr></tbody></table></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

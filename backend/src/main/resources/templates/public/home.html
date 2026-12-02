@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<section class="hero mb-4">
+  <h1>Tu futuro comienza aquí</h1>
+  <p class="lead col-md-8">Explora tus intereses, descubre programas académicos y toma decisiones informadas.</p>
+  <a class="btn btn-light btn-lg" th:href="@{/registro}">Comienza ahora</a>
+</section>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Perfil vocacional</h2><p>Responde el cuestionario RIASEC y descubre tus intereses.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Programas académicos</h2><p>Busca, filtra y compara alternativas.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Recomendaciones explicables</h2><p>Conoce por qué se recomienda cada programa.</p></div></div></div>
+</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

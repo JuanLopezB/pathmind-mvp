@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Reglas de recomendación')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Reglas de recomendación</h1><p>Cambiar un peso crea una versión nueva y desactiva la anterior.</p>
+<form th:action="@{/admin/reglas}" method="post" class="card card-body row g-2 flex-row mb-3 mx-0"><div class="col-md-4"><select class="form-select" name="areaId" aria-label="Área"><option th:each="a : ${areas}" th:value="${a.id}" th:text="${a.name}"></option></select></div><div class="col-md-4"><select class="form-select" name="dimension" aria-label="Dimensión"><option th:each="d : ${dimensions}" th:value="${d}" th:text="${d.label}"></option></select></div><div class="col-md-2"><input class="form-control" type="number" step="0.01" min="0.01" max="1" name="weight" placeholder="Peso" aria-label="Peso" required></div><div class="col-md-2"><button class="btn btn-primary w-100">Guardar</button></div></form>
+<div class="table-responsive card"><table class="table table-sm mb-0 align-middle"><thead><tr><th>Área</th><th>Dimensión</th><th>Peso</th><th>Versión</th><th>Estado</th><th></th></tr></thead><tbody><tr th:each="r : ${rules}"><td th:text="${r.area.name}"></td><td th:text="${r.dimension.label}"></td><td th:text="${r.weight}"></td><td th:text="${r.version}"></td><td th:text="${r.active} ? 'Activa' : 'Histórica'"></td><td><form th:if="${r.active}" th:action="@{/admin/reglas/{id}/desactivar(id=${r.id})}" method="post"><button class="btn btn-sm btn-outline-secondary">Desactivar</button></form></td></tr></tbody></table></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
