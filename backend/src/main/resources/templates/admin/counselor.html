@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Panel de orientación')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Panel de orientación</h1>
+<p th:text="'Perfiles vocacionales calculados: ' + ${count}"></p>
+<div class="alert alert-info" th:if="${averages == null}" th:text="'Los promedios se muestran a partir de ' + ${minimum} + ' perfiles, para proteger la identidad de los estudiantes.'"></div>
+<div class="card" th:if="${averages != null}"><table class="table mb-0"><thead><tr><th>Dimensión</th><th>Promedio</th></tr></thead><tbody><tr th:each="e : ${averages}"><td th:text="${e.key.label}"></td><td th:text="${e.value}"></td></tr></tbody></table></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
