@@ -9,7 +9,7 @@ Plataforma web de orientación vocacional para estudiantes de grados 10° y 11°
 4. Catálogo Académico
 
 ## Stack
-Java 21 · Spring Boot 3 · PostgreSQL 16 · Thymeleaf + Bootstrap 5 · Maven · Docker
+Java 21 · Spring Boot 3 · PostgreSQL 16 · Thymeleaf + Bootstrap 5 · Maven · Flyway · JUnit 5 y Mockito
 
 ## Estructura
 `backend/` código Spring Boot · `database/` scripts SQL · `docs/` documentación · `diagrams/` UML y C4 · `jira/` exportaciones del tablero · `ui-mockups/` diseños · `docker/` contenedores
@@ -20,3 +20,9 @@ Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 
 ## Equipo
 Kevin Alexander Lucumi Preciado (Product Owner) · Juan López Botero (Scrum Master)
+
+## Ejecutar y probar
+Ver [docs/ejecutar.md](docs/ejecutar.md). Plan de pruebas del motor de recomendación en el informe final (Anexo D).
+
+## Pendiente
+Despliegue con HTTPS (Docker y Nginx), envío real de correo y límite de intentos de inicio de sesión.
