@@ -1,0 +1,9 @@
+:root{--pm:#1f3a68;--pm2:#2e75b6}
+body{background:#f5f7fb}
+.navbar-pm{background:var(--pm)}
+.btn-primary{--bs-btn-bg:var(--pm2);--bs-btn-border-color:var(--pm2);--bs-btn-hover-bg:var(--pm);--bs-btn-hover-border-color:var(--pm)}
+.card{border:0;box-shadow:0 1px 4px rgba(31,58,104,.12)}
+.hero{background:linear-gradient(120deg,var(--pm),var(--pm2));color:#fff;border-radius:14px;padding:3rem 2rem}
+.likert label{min-width:3rem}
+.table thead th{white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
