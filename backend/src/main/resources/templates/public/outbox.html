@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Buzón de demostración')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Buzón de demostración</h1>
+<div class="alert alert-warning">Reemplaza al correo solo en la demostración local. No existe fuera del perfil <code>demo</code>.</div>
+<p th:if="${messages.isEmpty()}">No hay mensajes.</p>
+<div class="card card-body mb-2" th:each="m : ${messages}"><strong th:text="${m.subject}"></strong><span th:text="'Para: ' + ${m.to}"></span><a th:href="${m.link}">Abrir enlace</a></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

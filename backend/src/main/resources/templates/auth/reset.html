@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Nueva contraseña')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4 col-lg-6">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Nueva contraseña</h1>
+<form th:action="@{/restablecer}" method="post" class="card card-body"><input type="hidden" name="token" th:value="${token}"><label class="form-label" for="password">Contraseña nueva</label><input class="form-control mb-3" type="password" id="password" name="password" required><button class="btn btn-primary">Guardar</button></form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

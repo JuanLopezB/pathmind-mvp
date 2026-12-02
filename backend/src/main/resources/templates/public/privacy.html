@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Política de privacidad')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Política de privacidad</h1>
+<p>Este es el texto de la versión académica del prototipo. Se basa en la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+<h2 class="h5">Qué datos pedimos</h2>
+<p>Nombre, correo, fecha de nacimiento, grado, institución, respuestas del cuestionario y preferencias. Si eres menor de edad, también el nombre y correo de tu representante legal.</p>
+<h2 class="h5">Para qué se usan</h2>
+<p>Para crear tu cuenta, calcular tu perfil vocacional y recomendarte programas. Las recomendaciones no usan variables sensibles.</p>
+<h2 class="h5">Cómo se protegen</h2>
+<p>Las contraseñas se guardan con BCrypt. La fecha de nacimiento y el correo del representante se cifran con AES-256. El acceso está restringido por rol.</p>
+<h2 class="h5">Tus derechos</h2>
+<p>Puedes conocer, actualizar, rectificar, suprimir tus datos y revocar la autorización desde la opción «Mis datos».</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

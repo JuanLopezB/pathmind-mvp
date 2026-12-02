@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Consentimiento informado')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4 col-lg-6">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Consentimiento informado</h1>
+<div class="card card-body" th:if="${consent}">
+<p>Hola <strong th:text="${consent.guardianName}"></strong>. El estudiante <strong th:text="${consent.user.fullName}"></strong> creó una cuenta en PathMind y necesita tu autorización para el tratamiento de sus datos (Ley 1581 de 2012).</p>
+<p><a th:href="@{/privacidad}" target="_blank">Leer la política de privacidad</a></p>
+<form th:action="@{/consentimiento}" method="post" class="d-flex gap-2"><input type="hidden" name="token" th:value="${token}">
+<button class="btn btn-primary" name="approved" value="true">Autorizo</button><button class="btn btn-outline-danger" name="approved" value="false">No autorizo</button></form></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

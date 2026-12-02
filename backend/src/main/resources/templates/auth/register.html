@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Registro')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Crear cuenta de estudiante</h1>
+<form th:action="@{/registro}" th:object="${form}" method="post" class="card card-body"><div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="fullName">Nombre completo</label><input class="form-control" type="text" th:field="*{fullName}" ><div th:if="${#fields.hasErrors('fullName')}" class="text-danger small" th:errors="*{fullName}"></div></div><div class="col-md-6"><label class="form-label" for="email">Correo electrónico</label><input class="form-control" type="email" th:field="*{email}" ><div th:if="${#fields.hasErrors('email')}" class="text-danger small" th:errors="*{email}"></div></div><div class="col-md-6"><label class="form-label" for="password">Contraseña</label><input class="form-control" type="password" id="password" name="password" autocomplete="new-password"><div class="form-text">Mínimo 8 caracteres, con letras y números.</div><div th:if="${#fields.hasErrors('password')}" class="text-danger small" th:errors="*{password}"></div></div>
+<div class="col-md-6"><label class="form-label" for="birthDate">Fecha de nacimiento</label><input class="form-control" type="date" th:field="*{birthDate}" ><div th:if="${#fields.hasErrors('birthDate')}" class="text-danger small" th:errors="*{birthDate}"></div></div><div class="col-md-6"><label class="form-label" for="grade">Grado</label><select class="form-select" th:field="*{grade}"><option value="10">10°</option><option value="11">11°</option></select></div>
+<div class="col-md-6"><label class="form-label" for="institution">Institución educativa</label><input class="form-control" type="text" th:field="*{institution}" ><div th:if="${#fields.hasErrors('institution')}" class="text-danger small" th:errors="*{institution}"></div></div><div class="col-12"><h2 class="h6 mb-0">Representante legal (obligatorio si eres menor de 18 años)</h2></div>
+<div class="col-md-6"><label class="form-label" for="guardianName">Nombre del representante</label><input class="form-control" type="text" th:field="*{guardianName}" ><div th:if="${#fields.hasErrors('guardianName')}" class="text-danger small" th:errors="*{guardianName}"></div></div><div class="col-md-6"><label class="form-label" for="guardianEmail">Correo del representante</label><input class="form-control" type="email" th:field="*{guardianEmail}" ><div th:if="${#fields.hasErrors('guardianEmail')}" class="text-danger small" th:errors="*{guardianEmail}"></div></div><div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" th:field="*{privacyAccepted}"><label class="form-check-label" for="privacyAccepted1">Acepto la <a th:href="@{/privacidad}" target="_blank">política de privacidad</a>.</label></div>
+<div class="col-12"><button class="btn btn-primary">Crear cuenta</button></div>
+</div></form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
