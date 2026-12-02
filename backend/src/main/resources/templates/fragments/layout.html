@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | PathMind'">PathMind</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark navbar-pm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" th:href="@{/}">PathMind</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <th:block sec:authorize="hasRole('STUDENT')">
+          <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/cuestionario}">Cuestionario</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/perfil}">Mi perfil</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/recomendaciones}">Recomendaciones</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/programas}">Programas</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/estudiante/mis-datos}">Mis datos</a></li>
+        </th:block>
+        <th:block sec:authorize="hasRole('ADMIN')">
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/programas}">Programas</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/catalogo}">Áreas e instituciones</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/reglas}">Reglas</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/usuarios}">Usuarios</a></li>
+        </th:block>
+        <th:block sec:authorize="hasRole('COUNSELOR')">
+          <li class="nav-item"><a class="nav-link" th:href="@{/orientador}">Panel</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/programas}">Programas</a></li>
+        </th:block>
+      </ul>
+      <div class="d-flex align-items-center gap-2" sec:authorize="isAuthenticated()">
+        <span class="navbar-text text-white" sec:authentication="principal.name"></span>
+        <form th:action="@{/salir}" method="post" class="m-0"><button class="btn btn-outline-light btn-sm">Salir</button></form>
+      </div>
+      <div class="d-flex gap-2" sec:authorize="!isAuthenticated()">
+        <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Ingresar</a>
+        <a class="btn btn-light btn-sm" th:href="@{/registro}">Registrarse</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div th:fragment="alerts">
+  <div class="alert alert-success" role="status" th:if="${success}" th:text="${success}"></div>
+  <div class="alert alert-danger" role="alert" th:if="${error != null and status == null}" th:text="${error}"></div>
+</div>
+<footer th:fragment="footer" class="container text-muted small py-3 border-top">
+  PathMind apoya la exploración vocacional y no reemplaza al orientador escolar. ·
+  <a th:href="@{/privacidad}">Política de privacidad</a>
+  <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</footer>
+</body></html>
