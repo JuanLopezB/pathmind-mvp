@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Mis datos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<h1 class="h3">Mis datos y mis derechos</h1>
+<form th:action="@{/estudiante/mis-datos}" method="post" class="card card-body mb-3">
+<p th:text="'Correo: ' + ${account.email}"></p>
+<label class="form-label" for="fullName">Nombre completo</label><input class="form-control mb-2" id="fullName" name="fullName" th:value="${account.fullName}" required maxlength="150">
+<label class="form-label" for="institution">Institución educativa</label><input class="form-control mb-2" id="institution" name="institution" th:value="${account.institution}" maxlength="150">
+<label class="form-label" for="grade">Grado</label><select class="form-select mb-3" id="grade" name="grade"><option value="10" th:selected="${account.grade == 10}">10°</option><option value="11" th:selected="${account.grade == 11}">11°</option></select>
+<div><button class="btn btn-primary">Actualizar datos</button></div></form>
+<div class="card card-body"><h2 class="h5">Suprimir o revocar</h2><div class="d-flex flex-wrap gap-2">
+<form th:action="@{/estudiante/mis-datos/suprimir-perfil}" method="post" onsubmit="return confirm('Se borrará tu perfil vocacional. ¿Continuar?')"><button class="btn btn-outline-secondary">Borrar mi perfil vocacional</button></form>
+<form th:action="@{/estudiante/mis-datos/revocar}" method="post" onsubmit="return confirm('No podrás volver a ingresar. ¿Revocar la autorización?')"><button class="btn btn-outline-warning">Revocar autorización</button></form>
+<form th:action="@{/estudiante/mis-datos/eliminar-cuenta}" method="post" onsubmit="return confirm('Se eliminará tu cuenta de forma permanente. ¿Continuar?')"><button class="btn btn-outline-danger">Eliminar mi cuenta</button></form></div></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
